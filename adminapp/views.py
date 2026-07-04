@@ -29,10 +29,18 @@ def login_page(request):
 def home_page(request):
     faculties = services.get_faculties()
     kanfedras = services.get_kanfedra()
+    subjects = services.get_subject()
+    teachers = services.get_teacher()
+    groups = services.get_group()
+    students = services.get_student()
     ctx = {
         "counts": {
             'faculties': len(faculties),
             'kanfedras': len(kanfedras),
+            'subjects': len(subjects),
+            'teachers': len(teachers),
+            'groups': len(groups),
+            'students': len(students),
         }
     }
     return render(request, 'index.html', ctx)
@@ -114,7 +122,7 @@ def kanfedra_delete(request, pk):
 
 @login_required_decorator
 def kanfedra_list(request):
-    kanfedras = Kanfedra.objects.all()
+    kanfedras = services.get_kanfedra()
     ctx = {
         'kanfedras': kanfedras
     }
@@ -157,7 +165,7 @@ def subject_delete(request, pk):
 
 @login_required_decorator
 def subject_list(request):
-    subjects = Subject.objects.all()
+    subjects = services.get_subject()
     ctx = {
         'subjects': subjects
     }
@@ -200,7 +208,7 @@ def teacher_delete(request, pk):
 
 @login_required_decorator
 def teacher_list(request):
-    teachers = Teacher.objects.all()
+    teachers = services.get_teacher()
     ctx = {
         'teachers': teachers
     }
@@ -243,7 +251,7 @@ def group_delete(request, pk):
 
 @login_required_decorator
 def group_list(request):
-    groups = Group.objects.all()
+    groups = services.get_group()
     ctx = {
         'groups': groups
     }
@@ -286,7 +294,7 @@ def student_delete(request, pk):
 
 @login_required_decorator
 def student_list(request):
-    students = Student.objects.all()
+    students = services.get_student()
     ctx = {
         'students': students
     }

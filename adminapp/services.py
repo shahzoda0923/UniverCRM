@@ -31,29 +31,29 @@ def get_kanfedra():
         return kanfedra
 
 
-def get_subjects():
+def get_subject():
     with closing(connection.cursor()) as cursor:
         cursor.execute("""SELECT * FROM adminapp_subject""")
-        subjects = dictfetchall(cursor)
-        return subjects
+        subject = dictfetchall(cursor)
+        return subject
 
 
-def get_teachers():
+def get_teacher():
     with closing(connection.cursor()) as cursor:
         cursor.execute("""SELECT * FROM adminapp_teacher""")
-        teachers = dictfetchall(cursor)
-        return teachers
+        teacher = dictfetchall(cursor)
+        return teacher
 
 
-def get_groups():
+def get_group():
     with closing(connection.cursor()) as cursor:
         cursor.execute("""SELECT * FROM adminapp_group""")
-        groups = dictfetchall(cursor)
-        return groups
+        group = dictfetchall(cursor)
+        return group
 
 
-def get_students():
+def get_student():
     with closing(connection.cursor()) as cursor:
         cursor.execute("""SELECT * FROM adminapp_student""")
-        students = dictfetchall(cursor)
-        return students
+        student = dictfetchall(cursor)
+        return student
